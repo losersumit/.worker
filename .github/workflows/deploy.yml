@@ -10,9 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cp ~/bots/.worker/.env .env
-      - run: npm ci --omit=dev
       - run: |
           export NVM_DIR="$HOME/.nvm"
           [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+          npm ci --omit=dev
           pm2 restart .worker || pm2 start index.js --name .worker
           pm2 save
