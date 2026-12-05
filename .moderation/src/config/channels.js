@@ -15,6 +15,12 @@ const channels = {
 
   // ── Logging ──────────────────────────────────────────────────────────────
   LOG:              "1453743486489858150",
+  JOIN_LEAVE:       null, // Auto-resolved on startup from #join-leave
+  MEMBERS:          null, // Auto-resolved on startup from #members
+  SERVER:           null, // Auto-resolved on startup from #server
+  MESSAGE:          null, // Auto-resolved on startup from #message
+  VOICE:            null, // Auto-resolved on startup from #voice
+  MODS:             null, // Auto-resolved on startup from #mods
   JOB_LOG:          "1460901549378375700",
   ECONOMY_LOGS:     "1487761784155934740",
   GUILD_INCOME:     "1465057883166212117",

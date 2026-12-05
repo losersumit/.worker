@@ -35,6 +35,7 @@ import "./.moderation/src/utils/loadEnv.js";
 import { commands as modCommands } from "./.moderation/src/commands/index.js";
 import { loadEvents } from "./.moderation/src/handlers/eventHandler.js";
 import config from "./.moderation/src/config/index.js";
+import { registerAuditLoggers } from "./.moderation/src/systems/auditLogger.js";
 
 // Basic env validation
 if (!process.env.DISCORD_TOKEN) {
@@ -55,6 +56,10 @@ const client = new Client({
     GatewayIntentBits.GuildMembers,
     GatewayIntentBits.GuildPresences,
     GatewayIntentBits.DirectMessages,
+    GatewayIntentBits.GuildModeration,
+    GatewayIntentBits.GuildVoiceStates,
+    GatewayIntentBits.GuildEmojisAndStickers,
+    GatewayIntentBits.GuildInvites,
   ],
   partials: [Partials.Message, Partials.Channel, Partials.Reaction],
 });
@@ -95,6 +100,8 @@ const loadLegacyCommands = async () => {
 };
 
 // Ready event handling
+registerAuditLoggers(client);
+
 client.once("ready", async () => {
   console.log(`✅ Manager Bot logged in as ${client.user.tag}`);
 

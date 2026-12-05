@@ -5,7 +5,7 @@ export default {
     name: Events.GuildMemberRemove,
     async execute(member, client) {
         try {
-            const logChannelId = config.channels.LOG;
+            const logChannelId = config.channels.JOIN_LEAVE || config.channels.LOG;
             if (logChannelId) {
                 const logChannel = member.guild.channels.cache.get(logChannelId);
                 if (logChannel && logChannel.isTextBased()) {

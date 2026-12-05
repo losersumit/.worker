@@ -5,6 +5,7 @@ import { initStorage, saveCountingState, getServerStatistics } from '../systems/
 import { setupStatusRotation } from '../utils/statusRotation.js';
 import { createModLogsChannel } from '../utils/moderationUtils.js';
 import { recoverCountingState } from '../features/counting.js';
+import { syncServerConfig } from '../utils/configSync.js';
 
 export default {
     name: Events.ClientReady,
@@ -18,6 +19,9 @@ export default {
         // Initialize the storage system
         await initStorage(config);
         console.log('Storage system initialized');
+
+        // Sync roles & channels from Discord on startup
+        await syncServerConfig(client);
 
         // Set up status rotation
         setupStatusRotation(client);
