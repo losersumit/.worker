@@ -1,5 +1,5 @@
 
-import { Client, GatewayIntentBits, Collection, Partials } from "discord.js";
+import { Client, GatewayIntentBits, Collection, Partials, Events } from "discord.js";
 import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
 import path from "path";
@@ -102,7 +102,7 @@ const loadLegacyCommands = async () => {
 // Ready event handling
 registerAuditLoggers(client);
 
-client.once("ready", async () => {
+client.once(Events.ClientReady, async () => {
   console.log(`✅ Manager Bot logged in as ${client.user.tag}`);
 
   // Sync Discord display names to Supabase on startup
